@@ -74,17 +74,9 @@ function CadastroForm() {
   return ( 
     <div className="flex items-center justify-center">
       <div className="pt-6 mb-12 px-2">
-        <h2 className="font-bold text-[40px] text-center leading-12">Aprenda se divertindo!</h2>
+        <h2 className="font-bold text-[40px] text-center leading-12 text-blue-500">Aprenda se divertindo!</h2>
         <p className="text-gray-500 pt-1 mb-8">Lições, exercícios, simulações e muita interatividade customizados <b>da forma que você preferir</b></p>
         
-        <GoogleAuthButton disabled={loading} text="Cadastro com Google" />
-
-        <div className="flex items-center gap-4 py-5">
-          <div className="flex-grow h-0.5 bg-gray-400" />
-          <p className="text-gray-400 text-lg">ou</p>
-          <div className="flex-grow h-0.5 bg-gray-400" />
-        </div>
-
         <form className="" onSubmit={handleCredentialsSubmit}>
           <div className="flex flex-col gap-4">
             <ValidatedInput
@@ -162,7 +154,7 @@ function CadastroForm() {
           <CredentialsButton disabled={loading} className="mt-6">Cadastro</CredentialsButton>
         </form>
         
-        <Link href='/login' className="block w-fit mt-8 text-sm group">Já tem uma conta? <span className="text-pink-500 colorTransition border-b border-transparent group-hover:border-pink-500">Login</span></Link>
+        <Link href='/login' className="block w-fit mt-8 text-sm group">Já tem uma conta? <span className="text-blue-500 colorTransition border-b border-transparent group-hover:border-pink-500">Login</span></Link>
       </div>
     </div>
    );

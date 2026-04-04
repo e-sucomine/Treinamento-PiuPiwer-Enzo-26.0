@@ -2,6 +2,7 @@ import { betterAuth } from "better-auth";
 import { nextCookies } from "better-auth/next-js";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import prisma from "./app/(backend)/services/db";
+import "server-only";
 
 import { customSession } from "better-auth/plugins";
 import { getUserRole } from "@/backend/services/auth";

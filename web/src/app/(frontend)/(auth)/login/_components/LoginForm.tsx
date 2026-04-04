@@ -1,4 +1,5 @@
 'use client'
+
 import Link from "next/link";
 import { useState, useEffect } from "react";
 
@@ -8,11 +9,9 @@ import RequiredTag from "@/components/base/input/RequiredTag";
 import { authClient } from "@/lib/auth-client";
 import toast from "react-hot-toast";
 
-import dynamic from 'next/dynamic';
-
-const GoogleAuthButton = dynamic(() => import('@/components/auth/GoogleLoginButton'));
-const CredentialsButton = dynamic(() => import('@/components/auth/CredentialsButton'));
-const ValidatedInput = dynamic(() => import('@/components/base/input/ValidatedInput'));
+import CredentialsButton from '@/components/auth/CredentialsButton';
+import ValidatedInput from '@/components/base/input/ValidatedInput';
+import GoogleAuthButton from '@/components/auth/GoogleLoginButton';
 
 function LoginForm() {
   const [loading, setLoading] = useState(true);
@@ -31,12 +30,14 @@ function LoginForm() {
       const result = await authClient.signIn.email({
         email,
         password,
-        callbackURL: "/",
       });
 
       if (result.error) {
         toast.error((result.error?.message || 'Erro desconhecido'))
       }
+
+      window.location.href = "/perfil";
+
     } catch (error) {
       toast.error('Erro: ' + String(error))
     } finally {
@@ -46,11 +47,11 @@ function LoginForm() {
 
   return ( 
     <div className="lg:w-[90%] xl:w-[80%]">
-      <h2 className="font-bold text-[40px] text-center leading-12">Continue seu aprendizado</h2>
+      <h2 className="font-bold text-[40px] text-center leading-12 text-blue-500">piupiwer</h2>
       <form className="mt-6" onSubmit={handleSubmit}>
         <ValidatedInput 
           title="E-mail"
-          placeholder="exemplo@noctiluz.com.br"
+          placeholder="exemplo@pewpiewer.com.br"
           name="email"
           type="email"
           value={email}
@@ -84,14 +85,19 @@ function LoginForm() {
       </form>
       
       <div className="flex items-center gap-4 py-5">
-        <div className="flex-grow h-0.5 bg-gray-400" />
+        <div className="flex-grow h-0.5 bg-gray-200" />
         <p className="text-gray-400 text-lg">ou</p>
-        <div className="flex-grow h-0.5 bg-gray-400" />
+        <div className="flex-grow h-0.5 bg-gray-200" />
       </div>
 
-      <GoogleAuthButton disabled={loading} text="Entrar com Google" />
+      <div className="flex justify-center">
+        <Link href="/cadastro" className="w-full">
+          <CredentialsButton className="w-full">
+            Cadastre-se
+          </CredentialsButton>
+        </Link>
+      </div>
 
-      <Link href='/cadastro' className="block w-fit mt-8 text-sm group">Ainda não tem uma conta? <span className="text-pink-500 colorTransition border-b border-transparent group-hover:border-pink-500">Cadastre-se</span></Link>
     </div>
    );
 }

@@ -1,0 +1,20 @@
+meta {
+  name: Get User Posts
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/users/:id/posts?page=1&limit=20
+  body: none
+  auth: none
+}
+
+params:query {
+  page: 1
+  limit: 20
+}
+
+params:path {
+  id: USER_ID_HERE
+}
